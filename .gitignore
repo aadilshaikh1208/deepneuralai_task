@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded / generated videos (keep repo lightweight)
+static/uploads/*
+!static/uploads/.gitkeep
+static/outputs/*
+!static/outputs/.gitkeep
+
+# Ultralytics runtime files
+runs/
+
+# OS / editor junk
+.DS_Store
+.vscode/
+*.log

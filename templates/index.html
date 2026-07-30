@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PPE Compliance Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🦺 PPE Compliance Detector</h1>
+        <p class="subtitle">Upload a video to detect helmets, vests, gloves, and masks.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <label for="video" class="drop-label">
+                <span id="file-name">Click to choose a video file (mp4, avi, mov, mkv, webm)</span>
+                <input type="file" id="video" name="video" accept=".mp4,.avi,.mov,.mkv,.webm" required>
+            </label>
+            <button type="submit" id="submit-btn">Run PPE Detection</button>
+        </form>
+
+        <div id="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>Processing video&hellip; this can take a while depending on video length.</p>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('video');
+        const fileNameLabel = document.getElementById('file-name');
+        const form = document.querySelector('form');
+        const loading = document.getElementById('loading');
+        const submitBtn = document.getElementById('submit-btn');
+
+        input.addEventListener('change', () => {
+            if (input.files.length > 0) {
+                fileNameLabel.textContent = input.files[0].name;
+            }
+        });
+
+        form.addEventListener('submit', () => {
+            loading.style.display = 'block';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+        });
+    </script>
+</body>
+</html>
